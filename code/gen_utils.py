@@ -234,13 +234,19 @@ def standardized_monthly_anomaly(ds, REF_start='1981', REF_end='2010'):
     than 20 on either side of the mean. 
     '''
     
-    ### Choose your baseline, we used the 20-year baseline to align with length of 
-    ### Global warming level threshold crossing times as used in the  
-    ### IPCC's Working Group 1 Sixth Assessment Reprort
+    ### Choose your baseline, this defaults to a 20-year baseline 
+    ### to align with length of Global warming level threshold 
+    ### crossing times as used in the IPCC's Working Group 1 
+    ### Sixth Assessment Reprort
 
-
-    ### TODO: add a check that REF_years are strings
-
+    ## ensure REF_years are strings 
+    if isinstance(REF_start, str) and isinstance(REF_end, str):
+        pass
+    else:
+        #print('converting reference years to strings')
+        REF_start = str(REF_start)
+        REF_end = str(REF_end)
+    
     baseline = ds.sel(time = slice(REF_start, REF_end))
     
     climatology_mean = baseline.groupby("time.month").mean(dim = "time")
